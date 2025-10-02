@@ -1,0 +1,44 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Clothing {
+  id                String   @id @default(cuid())
+  itemName          String
+  category          String   // shirt, pants, jacket, shoes, etc.
+  size              String
+  color             String?
+  minTemp           Float?   // minimum temperature suitable for (Celsius)
+  maxTemp           Float?   // maximum temperature suitable for (Celsius)
+  weatherConditions String[] // sunny, rainy, snowy, windy
+  childName         String
+  imageUrl          String?
+  tags              String[]
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([childName])
+  @@index([category])
+}
+
+model DaycareNews {
+  id          String   @id @default(cuid())
+  title       String
+  content     String
+  publishedAt DateTime
+  sourceUrl   String?
+  createdAt   DateTime @default(now())
+
+  @@index([publishedAt])
+}
